@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "giftwell/checkout-wrap",
+	"version": "1.0.1",
+	"title": "Gift wrap",
+	"description": "Lets shoppers choose a gift wrap style in the Checkout block.",
+	"category": "woocommerce",
+	"keywords": [
+		"gift",
+		"wrap",
+		"giftwell"
+	],
+	"textdomain": "bba-gift-options",
+	"parent": [
+		"woocommerce/checkout-fields-block"
+	],
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"inserter": true
+	},
+	"attributes": {
+		"lock": {
+			"type": "object",
+			"default": {
+				"remove": true,
+				"move": false
+			}
+		}
+	},
+	"editorScript": "giftwell-checkout-wrap-editor",
+	"style": "giftwell-checkout-wrap"
+}

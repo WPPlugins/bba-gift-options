@@ -1,0 +1,72 @@
+/* Gift wrap choice on the Checkout block. Inherits the theme's colours and fonts. */
+
+.giftwell-wrap {
+	border: 0;
+	margin: 0 0 16px;
+	padding: 0;
+	min-width: 0;
+}
+
+.giftwell-wrap__legend {
+	font-weight: 600;
+	margin-bottom: 8px;
+	padding: 0;
+}
+
+/* The whole row is the target, at least 44px tall (WCAG 2.5.8 needs 24px). */
+.giftwell-wrap__option {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 4px 0;
+	cursor: pointer;
+}
+
+.giftwell-wrap__radio {
+	order: -2;
+	flex: 0 0 auto;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+}
+
+.giftwell-wrap__radio:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/*
+ * Width and height are also set on the element, so nothing shifts while it loads.
+ * The picture follows the name and price in the markup (screen readers say the name
+ * first) and is shown before them.
+ */
+.giftwell-wrap__image {
+	order: -1;
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.giftwell-wrap__price {
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+.giftwell-wrap__error {
+	margin: 4px 0 0;
+}
+
+.giftwell-wrap__error:empty {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.giftwell-wrap,
+	.giftwell-wrap * {
+		transition: none !important;
+		animation: none !important;
+	}
+}

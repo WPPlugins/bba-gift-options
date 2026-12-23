@@ -1,0 +1,39 @@
+{
+  "name": "giftwell",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Gift messages, gift wrap and gift receipts for the WooCommerce Cart and Checkout blocks.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
+    "@wordpress/env": "12.2.0",
+    "@wordpress/scripts": "37.2.0",
+    "jsdom": "31.0.1",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "scripts": {
+    "build": "wp-scripts build assets/src/checkout-wrap/index.jsx assets/src/checkout-wrap/frontend.js --output-path=build/checkout-wrap",
+    "start": "wp-scripts start assets/src/checkout-wrap/index.jsx assets/src/checkout-wrap/frontend.js --output-path=build/checkout-wrap",
+    "lint:js": "wp-scripts lint-js",
+    "test:js": "wp-scripts test-unit-js",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/giftwell composer test:integration",
+    "test:integration:hpos-off": "wp-env run tests-cli --env-cwd=wp-content/plugins/giftwell env GIFTWELL_HPOS=0 composer test:integration",
+    "test:integration:multisite": "wp-env run tests-cli --env-cwd=wp-content/plugins/giftwell env WP_MULTISITE=1 vendor/bin/phpunit --testsuite Integration --exclude-group ms-excluded",
+    "test:e2e": "playwright test",
+    "i18n:pot": "wp-env run cli --env-cwd=wp-content/plugins/giftwell wp i18n make-pot . languages/bba-gift-options.pot --slug=bba-gift-options --domain=bba-gift-options --exclude=node_modules,vendor,tests,docs,test-results,playwright-report,assets/src,dist,bin",
+    "prei18n:pot": "npm run build",
+    "release:zip": "php bin/build-zip.php",
+    "assets:brand": "node bin/assets/render-brand.js",
+    "assets:screenshots": "node bin/assets/screenshots.js",
+    "demo:check": "node bin/assets/check-demo.js",
+    "prerelease:zip": "npm run build",
+    "pretest:e2e": "npm run build"
+  }
+}
